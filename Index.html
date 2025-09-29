@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <nav class="navbar">
+    <div class="nav-brand">Portfolio</div>
+    <ul class="nav-menu">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#certificates" class="nav-link">Certificates</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <section id="home" class="hero-section">
+    <div class="hero-content">
+      <div class="hero-left">
+        <h1 style="color: #c7d7ff;;" >Santhosh kumar M</h1>
+        <h1 class="hero-title">Full-Stack<br>Developer</h1>
+        <p class="hero-desc">
+          
+          Building digital experiences that merge creativity with technology.<br>
+          Specializing in modern web development and cyber systems.
+        </p>
+        <a href="#contact" class="connect-btn">Let's Connect</a>
+      </div>
+      <div class="hero-right">
+        <div class="profile-glow">
+          <img src="./mysterious-anime-boy-blue-eyes-black-hair-b5ptf4e96v0kesxa.jpg" class="profile-pic" alt="Profile" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="skills" class="skills-section">
+    <h2 class="section-title">Technical Expertise</h2>
+    <div class="skills-cards">
+      <div class="skill-card">
+        <div class="skill-icon">&#60;&#47;&#62;</div>
+        <div class="skill-title">Frontend Development</div>
+        <div class="skill-desc">React,  HTML5, CSS3, JavaScript</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#128421;</div>
+        <div class="skill-title">Backend Development</div>
+        <div class="skill-desc">Node.js, Python, MongoDB</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#128396;</div>
+        <div class="skill-title">UI/UX Design</div>
+        <div class="skill-desc">Figma,Prototyping, User Testing</div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="projects" class="projects-section">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-list">
+      <div class="project-card">
+        <video src="./27.09.2025_13.00.04_REC.mp4" autoplay loop  alt="Project 1" >
+        <h3>AI Breed Classifier</h3>
+        <p>YOLOv8 and PyTorch based cattle breed recognition with high accuracy.</p>
+      </div>
+      <div class="project-card">
+        <video  src="WhatsApp Video 2025-09-01 at 07.45.55_f75ec0af.mp4"  loop autoplay  alt="Project 2" >
+        <h3>PDF Analyzer</h3>
+        <p>Advanced PDF analysis, Q&A and speech integration using Hugging Face.</p>
+      </div>
+      
+      
+    </div>
+  </section>
+
+ 
+  <section id="certificates" class="certificates-section">
+    <h2 class="section-title">Certificates</h2>
+    <div class="carousel-container">
+      <div class="carousel">
+        <img src="cert2.png" alt="Certificate 1" class="carousel-item active" />
+        <img src="cert3.png" alt="Certificate 2" class="carousel-item" />
+        <img src="cert4.png" alt="Certificate 3" class="carousel-item" />
+        <img src="cert1.png" alt="Certificate 4" class="carousel-item" />
+       
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2 class="section-title">Contact</h2>
+   
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Your Email" />
+      <textarea placeholder="Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+
+  <footer class="footer">
+    <h3> Resume   <button type="submit" class="button1">Dowload</button> </h3>
+    
+  </footer>
+
+  <script>
+    
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    let currentIndex = 0;
+    const slideInterval = 2000; 
+    function showNext() {
+      carouselItems[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % carouselItems.length;
+      carouselItems[currentIndex].classList.add('active');
+    }
+
+    
+    let carouselStarted = false;
+    function isElementInViewport(el) {
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= window.innerHeight;
+    }
+
+    function checkScroll() {
+      const certSection = document.getElementById('certificates');
+      if (isElementInViewport(certSection) && !carouselStarted) {
+        carouselStarted = true;
+        setInterval(showNext, slideInterval);
+      }
+    }
+    window.addEventListener('scroll', checkScroll);
+    window.addEventListener('load', checkScroll);
+  </script>
+</body>
+</html>
